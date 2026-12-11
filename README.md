@@ -6,7 +6,7 @@ Nace para substituír as funcións `md2pdf` e `md2pdfWithStyle` do `.bashrc` e p
 
 ## Estado
 
-**v0.1.1** — temas `base`, `ficha` e `cheatsheet`. `base.css` usa anchos automáticos de táboa para documentos con moitas columnas. `libro.css` queda para unha iteración posterior.
+**v0.1.2** — temas `base`, `ficha` e `cheatsheet`. As táboas xenéricas usan anchos automáticos; as táboas específicas da ficha (datos, características, rúbrica e eixes) manteñen anchos fixos. `libro.css` queda para unha iteración posterior.
 
 ## Requisitos
 

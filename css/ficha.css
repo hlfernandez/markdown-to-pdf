@@ -80,6 +80,15 @@ a {
 table {
   margin: 0 0 2mm 0;
   font-size: 7.8pt;
+  table-layout: auto;
+}
+
+/* As táboas específicas da ficha manteñen anchos fixos. */
+.datos table,
+.caracteristicas table,
+.evolucion table,
+.ejes table,
+.rubrica table {
   table-layout: fixed;
 }
 
