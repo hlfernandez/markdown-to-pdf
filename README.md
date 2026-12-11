@@ -6,7 +6,7 @@ Nace para substituír as funcións `md2pdf` e `md2pdfWithStyle` do `.bashrc` e p
 
 ## Estado
 
-**v0.1.0** — temas `base`, `ficha` e `cheatsheet`. `libro.css` queda para unha iteración posterior.
+**v0.1.1** — temas `base`, `ficha` e `cheatsheet`. `base.css` usa anchos automáticos de táboa para documentos con moitas columnas. `libro.css` queda para unha iteración posterior.
 
 ## Requisitos
 
