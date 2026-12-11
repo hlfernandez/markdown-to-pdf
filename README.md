@@ -32,7 +32,8 @@ Se xa tes un entorno con `pandoc` e `weasyprint`, podes usalo directamente. O sc
 ## Instalación
 
 ```bash
-cd /home/hlfernandez/opt/git/md2pdf
+git clone https://github.com/hlfernandez/markdown-to-pdf.git
+cd markdown-to-pdf
 make install
 ```
 
@@ -188,15 +189,6 @@ Xera en `examples/out/`:
 - **Aviso de título baleiro** — engade `title` ao YAML; se non, o script usa o nome do ficheiro.
 - **Imaxes relativas** — o script engade `--resource-path` co directorio de cada input. Se usas unha ruta pouco habitual, executa desde o directorio do documento.
 - **Avisos de WeasyPrint sobre `gap` ou `overflow-x`** — veñen do CSS por defecto da plantilla HTML de pandoc, non dos temas; podes ignoralos. `-q` silencia os avisos de pandoc, pero non os do motor PDF.
-
-## Folla de ruta
-
-- `libro.css`: portada, TOC, capítulos e numeración específica de libro.
-- Migrar os proxectos de DAGSS para usar os temas da libraría:
-  - fichas: `md2pdf -s ficha ficha.md`
-  - cheatsheet: `md2pdf -s cheatsheet cheatsheet.md`
-  - documentos con axustes: `md2pdf -s base -c extra.css documento.md`
-- Valorar un `--local` explícito para autodetectores de CSS (non por defecto).
 
 ## Licenza
 

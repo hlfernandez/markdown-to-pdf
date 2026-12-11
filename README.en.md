@@ -32,7 +32,8 @@ If you already have an environment with `pandoc` and `weasyprint`, you can use i
 ## Installation
 
 ```bash
-cd /home/hlfernandez/opt/git/md2pdf
+git clone https://github.com/hlfernandez/markdown-to-pdf.git
+cd markdown-to-pdf
 make install
 ```
 
@@ -188,15 +189,6 @@ Generates the following in `examples/out/`:
 - **Empty title warning** — add `title` to the YAML; otherwise the script uses the file name.
 - **Relative images** — the script adds `--resource-path` with each input's directory. If you use an unusual path, run from the document's directory.
 - **WeasyPrint warnings about `gap` or `overflow-x`** — they come from pandoc's default HTML template CSS, not from the themes; you can ignore them. `-q` silences pandoc warnings, but not the PDF engine's.
-
-## Roadmap
-
-- `libro.css`: cover page, TOC, chapters, and book-specific page numbering.
-- Migrate the DAGSS projects to use the library themes:
-  - sheets: `md2pdf -s ficha ficha.md`
-  - cheatsheet: `md2pdf -s cheatsheet cheatsheet.md`
-  - documents with tweaks: `md2pdf -s base -c extra.css documento.md`
-- Consider an explicit `--local` flag for CSS autodetection (off by default).
 
 ## License
 
