@@ -39,8 +39,6 @@ make install
 
 Isto crea un symlink en `~/.local/bin/md2pdf`. Comproba que `~/.local/bin` está no `PATH`.
 
-> **Importante:** se aínda tes as funcións `md2pdf` ou `md2pdfWithStyle` no `.bashrc`, teñen prioridade sobre o binario. Elimínaas (ou renomínaas) e executa `hash -r` ou abre unha shell nova.
-
 ## Uso
 
 ```bash
@@ -184,7 +182,6 @@ Xera en `examples/out/`:
 
 - **`md2pdf: estilo descoñecido`** — usa `--list-styles` ou pasa unha ruta a un `.css`.
 - **`non atopo pandoc/weasyprint`** — activa un entorno con ambos binarios ou define `MD2PDF_ENV`.
-- **Seguir executando a función antiga** — elimina `md2pdf`/`md2pdfWithStyle` do `.bashrc` e executa `hash -r`.
 - **`@import "base.css"` non resolve** — o script pasa rutas absolutas ao CSS; se usas o CSS fóra do script, pasa tamén a ruta absoluta de `base.css`.
 - **Aviso de título baleiro** — engade `title` ao YAML; se non, o script usa o nome do ficheiro.
 - **Imaxes relativas** — o script engade `--resource-path` co directorio de cada input. Se usas unha ruta pouco habitual, executa desde o directorio do documento.

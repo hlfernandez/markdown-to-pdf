@@ -39,8 +39,6 @@ make install
 
 This creates a symlink at `~/.local/bin/md2pdf`. Make sure `~/.local/bin` is on your `PATH`.
 
-> **Important:** if you still have the `md2pdf` or `md2pdfWithStyle` functions in `.bashrc`, they take precedence over the binary. Remove them (or rename them) and run `hash -r`, or open a new shell.
-
 ## Usage
 
 ```bash
@@ -184,7 +182,6 @@ Generates the following in `examples/out/`:
 
 - **`md2pdf: estilo descoñecido`** — use `--list-styles` or pass a path to a `.css` file.
 - **`non atopo pandoc/weasyprint`** — activate an environment with both binaries or set `MD2PDF_ENV`.
-- **The old function is still running** — remove `md2pdf`/`md2pdfWithStyle` from `.bashrc` and run `hash -r`.
 - **`@import "base.css"` does not resolve** — the script passes absolute CSS paths; if you use the CSS outside the script, also pass the absolute path to `base.css`.
 - **Empty title warning** — add `title` to the YAML; otherwise the script uses the file name.
 - **Relative images** — the script adds `--resource-path` with each input's directory. If you use an unusual path, run from the document's directory.
