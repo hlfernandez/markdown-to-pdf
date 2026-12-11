@@ -1,0 +1,255 @@
+#!/usr/bin/env bash
+#
+# md2pdf — converte Markdown a PDF con pandoc + weasyprint e un tema CSS.
+#
+set -euo pipefail
+
+VERSION="0.1.0"
+
+# Resolve the repo directory even when invoked through a symlink.
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd -- "$(dirname -- "$SELF")" && pwd)"
+MD2PDF_HOME="${MD2PDF_HOME:-$(dirname -- "$SCRIPT_DIR")}"
+MD2PDF_ENV="${MD2PDF_ENV:-paperdown}"
+
+STYLE="base"
+OUTPUT=""
+TOC=0
+NUMBERED=0
+QUIET=0
+VERBOSE=0
+EXTRA_CSS=()
+METADATA=()
+INPUTS=()
+
+die() { printf 'md2pdf: %s\n' "$*" >&2; exit 1; }
+
+info() {
+  if ((VERBOSE)); then
+    printf 'md2pdf: %s\n' "$*" >&2
+  fi
+}
+
+usage() {
+  cat <<'EOF'
+md2pdf — Markdown a PDF con pandoc + weasyprint
+
+Uso:
+  md2pdf [opciones] ficheiro.md [máis.md ...]
+
+Opcións:
+  -s, --style NOME|RUTA   Tema CSS (base, ficha, cheatsheet) ou ruta a un .css.
+                          Por defecto: base.
+  -c, --css RUTA          CSS extra para este documento (repetible).
+  -o, --output FICHEIRO   PDF de saída. Con varios inputs, concaténaos nun só.
+  --toc                   Engade índice.
+  -N, --number-sections   Numera as seccións (alias: --numbered).
+  -M, --metadata CLAVE:VALOR
+                          Metadatos de pandoc (repetible).
+  -q, --quiet             Silencia os avisos de pandoc.
+  -v, --verbose           Mostra información de depuración.
+  --list-styles           Lista os temas dispoñibles.
+  --version               Mostra a versión.
+  -h, --help              Mostra esta axuda.
+
+Exemplos:
+  md2pdf documento.md
+  md2pdf -s ficha ficha.md
+  md2pdf -s ficha -c extra.css ficha.md
+  md2pdf --toc --numbered -s base libro.md
+  md2pdf a.md b.md -o libro.pdf
+
+Variables:
+  MD2PDF_HOME   Directorio do repo (por defecto, o pai de bin/).
+  MD2PDF_ENV    Entorno conda de reserva (por defecto: paperdown).
+EOF
+}
+
+list_styles() {
+  local f name
+  for f in "$MD2PDF_HOME"/css/*.css; do
+    [[ -e "$f" ]] || continue
+    name="$(basename -- "$f" .css)"
+    printf '%s\n' "$name"
+  done
+}
+
+resolve_style() {
+  local s="$1" p
+  if [[ "$s" == */* || "$s" == *.css ]]; then
+    [[ -f "$s" ]] || die "no existe o CSS: $s"
+    readlink -f -- "$s"
+  else
+    p="$MD2PDF_HOME/css/$s.css"
+    [[ -f "$p" ]] || die "estilo descoñecido: $s (usa --list-styles)"
+    printf '%s\n' "$p"
+  fi
+}
+
+title_from_path() {
+  local b
+  b="$(basename -- "$1")"
+  printf '%s\n' "${b%.*}"
+}
+
+# Parse arguments.
+while (($#)); do
+  case "$1" in
+    -s|--style)
+      (($# >= 2)) || die "falta o valor de $1"
+      STYLE="$2"; shift 2 ;;
+    -c|--css|--extra-css)
+      (($# >= 2)) || die "falta o valor de $1"
+      EXTRA_CSS+=("$2"); shift 2 ;;
+    -o|--output)
+      (($# >= 2)) || die "falta o valor de $1"
+      OUTPUT="$2"; shift 2 ;;
+    --toc)
+      TOC=1; shift ;;
+    -N|--number-sections|--numbered)
+      NUMBERED=1; shift ;;
+    -M|--metadata)
+      (($# >= 2)) || die "falta o valor de $1"
+      METADATA+=("$2"); shift 2 ;;
+    -q|--quiet)
+      QUIET=1; shift ;;
+    -v|--verbose)
+      VERBOSE=1; shift ;;
+    --list-styles)
+      list_styles; exit 0 ;;
+    --version)
+      printf 'md2pdf %s\n' "$VERSION"; exit 0 ;;
+    -h|--help)
+      usage; exit 0 ;;
+    --)
+      shift; INPUTS+=("$@"); break ;;
+    -*)
+      die "opción descoñecida: $1 (usa --help)" ;;
+    *)
+      INPUTS+=("$1"); shift ;;
+  esac
+done
+
+((${#INPUTS[@]} > 0)) || { usage >&2; die "faltan ficheiros de entrada"; }
+
+for f in "${INPUTS[@]}"; do
+  [[ -f "$f" ]] || die "no existe o ficheiro: $f"
+done
+
+STYLE_CSS="$(resolve_style "$STYLE")"
+[[ -f "$STYLE_CSS" ]] || die "no existe o CSS do tema: $STYLE_CSS"
+
+EXTRA_ABS=()
+for css in "${EXTRA_CSS[@]}"; do
+  [[ -f "$css" ]] || die "no existe o CSS extra: $css"
+  EXTRA_ABS+=("$(readlink -f -- "$css")")
+done
+
+# If -o is given with multiple inputs, concatenate. Without -o, one PDF per input.
+if [[ -n "$OUTPUT" ]]; then
+  [[ "$OUTPUT" == *.pdf ]] || die "-o debe ser un ficheiro .pdf"
+fi
+
+# Detect a top-level title in YAML front matter (simple, enough for our use).
+has_yaml_title() {
+  awk '
+    NR == 1 && $0 ~ /^---[[:space:]]*$/ { in_yaml = 1; next }
+    in_yaml && $0 ~ /^---[[:space:]]*$/ { exit }
+    in_yaml && $0 ~ /^title[[:space:]]*:/ { found = 1; exit }
+    END { exit !found }
+  ' "$1"
+}
+
+run_pandoc() {
+  if command -v pandoc >/dev/null 2>&1 && command -v weasyprint >/dev/null 2>&1; then
+    pandoc "$@"
+  elif command -v conda >/dev/null 2>&1; then
+    conda run --no-capture-output -n "$MD2PDF_ENV" pandoc "$@"
+  else
+    die "non atopo pandoc/weasyprint; engade os binarios ao PATH ou instala o entorno conda '$MD2PDF_ENV'"
+  fi
+}
+
+common_args() {
+  local -a args=(--standalone --pdf-engine=weasyprint --css="$STYLE_CSS")
+  local css m
+
+  for css in "${EXTRA_ABS[@]}"; do
+    args+=(--css="$css")
+  done
+
+  ((TOC)) && args+=(--toc)
+  ((NUMBERED)) && args+=(--number-sections)
+  ((QUIET)) && args+=(--quiet)
+
+  for m in "${METADATA[@]}"; do
+    args+=(--metadata "$m")
+  done
+
+  printf '%s\0' "${args[@]}"
+}
+
+build_one() {
+  local input="$1" output="$2"
+  local -a args=()
+  local title
+
+  mapfile -d '' -t args < <(common_args)
+
+  # Avoid pandoc's empty-title warning without overriding a YAML title.
+  if ! has_yaml_title "$input"; then
+    title="$(title_from_path "$input")"
+    args+=(--metadata "title=$title")
+  fi
+
+  args+=(--resource-path="$(dirname -- "$input"):.")
+
+  info "estilo: $STYLE_CSS"
+  info "saída:  $output"
+  run_pandoc "${args[@]}" "$input" -o "$output"
+}
+
+build_many() {
+  local output="$1"
+  shift
+  local -a files=("$@") args=()
+  local f rp title
+
+  mapfile -d '' -t args < <(common_args)
+
+  # Title fallback: only if the first file has no YAML title.
+  if ! has_yaml_title "${files[0]}"; then
+    title="$(title_from_path "${files[0]}")"
+    args+=(--metadata "title=$title")
+  fi
+
+  rp="."
+  for f in "${files[@]}"; do
+    rp+=":$(dirname -- "$f")"
+  done
+  args+=(--resource-path="$rp")
+
+  info "estilo: $STYLE_CSS"
+  info "saída:  $output"
+  run_pandoc "${args[@]}" "${files[@]}" -o "$output"
+}
+
+if [[ -n "$OUTPUT" ]]; then
+  if ((${#INPUTS[@]} == 1)); then
+    build_one "${INPUTS[0]}" "$OUTPUT"
+  else
+    build_many "$OUTPUT" "${INPUTS[@]}"
+  fi
+else
+  for f in "${INPUTS[@]}"; do
+    dir="$(dirname -- "$f")"
+    base="$(basename -- "$f")"
+    name="${base%.*}"
+    if [[ "$name" == "$base" || -z "$name" ]]; then
+      out="$f.pdf"
+    else
+      out="$dir/$name.pdf"
+    fi
+    build_one "$f" "$out"
+  done
+fi

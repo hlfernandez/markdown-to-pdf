@@ -1,0 +1,5 @@
+# Saídas de exemplo
+examples/out/
+
+# PDFs xerados
+*.pdf

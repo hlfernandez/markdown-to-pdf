@@ -1,0 +1,143 @@
+/* ficha.css — tema compacto para fichas de avaliación e defensa.
+   Importa base.css e engade rúbrica, notas e táboas específicas. */
+
+@import "base.css";
+
+@page {
+  size: A4;
+  margin: 1.15cm 1.4cm 1.2cm 1.4cm;
+
+  @top-center {
+    content: string(chapter);
+    font-size: 7pt;
+    color: #9a9ab0;
+  }
+
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-size: 7.5pt;
+    color: #6f7280;
+  }
+}
+
+@page :first {
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+html { font-size: 8.8pt; }
+
+body {
+  color: #1b1b2f;
+  line-height: 1.23;
+  text-align: left;
+}
+
+h1 {
+  font-size: 16.5pt;
+  line-height: 1.08;
+  color: #2b2b55;
+  margin: 0 0 1mm 0;
+}
+
+.subtitle {
+  font-size: 8.8pt;
+  color: #6f7280;
+  margin: 0 0 3.4mm 0;
+}
+
+h2 {
+  font-size: 10.6pt;
+  color: #3b3b8f;
+  margin: 3mm 0 1.2mm 0;
+  padding: 0 0 0.7mm 0;
+  border-bottom: 0.45mm solid #5b5bd6;
+}
+
+h3 {
+  font-size: 9.2pt;
+  color: #2b2b55;
+  margin: 2.1mm 0 0.8mm 0;
+}
+
+p, ul, ol { margin: 0 0 1.1mm 0; }
+ul, ol { padding-left: 4.4mm; }
+li { margin: 0 0 0.3mm 0; }
+
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+  background: #f2f2f8;
+  padding: 0 1mm;
+  border-radius: 0.8mm;
+}
+
+a {
+  color: #3b3b8f;
+  text-decoration: none;
+}
+
+table {
+  margin: 0 0 2mm 0;
+  font-size: 7.8pt;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 0.3mm solid #c9c9dd;
+  padding: 0.75mm 1.2mm;
+  font-size: 7.8pt;
+}
+
+th {
+  background: #ececf7;
+  color: #2b2b55;
+}
+
+/* Táboa de datos do sistema */
+.datos td:first-child { width: 21%; }
+.datos col:nth-child(1) { width: 21% !important; }
+.datos col:nth-child(2) { width: 79% !important; }
+
+/* Táboa de características impulsoras */
+.caracteristicas th:nth-child(1), .caracteristicas td:nth-child(1) { width: 24%; }
+.caracteristicas th:nth-child(2), .caracteristicas td:nth-child(2) { width: 9%; text-align: center; }
+
+/* Táboa de evolución */
+.evolucion td:first-child { width: 16%; }
+
+/* Táboa de dous eixos */
+.ejes td:first-child { width: 20%; }
+
+/* Rúbrica */
+.rubrica {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rubrica col:nth-child(1) { width: 10% !important; }
+.rubrica col:nth-child(2) { width: 45% !important; }
+.rubrica col:nth-child(3) { width: 7% !important; }
+.rubrica col:nth-child(4) { width: 11% !important; }
+.rubrica col:nth-child(5) { width: 27% !important; }
+
+.rubrica th:nth-child(1), .rubrica td:nth-child(1) { width: 10%; text-align: center; }
+.rubrica th:nth-child(3), .rubrica td:nth-child(3) { width: 7%; text-align: center; }
+.rubrica th:nth-child(4), .rubrica td:nth-child(4) { width: 11%; }
+.rubrica th:nth-child(5), .rubrica td:nth-child(5) { width: 27%; }
+.rubrica td { height: 7mm; }
+
+/* Espazo para notas manuscritas */
+.notas {
+  min-height: 108mm;
+  border: 0.3mm solid #e1e1ee;
+  border-radius: 1.4mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 6.6mm,
+    #dcdcec 6.6mm,
+    #dcdcec 6.8mm
+  );
+  background-position: 0 1.5mm;
+}

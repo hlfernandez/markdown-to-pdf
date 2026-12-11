@@ -1,0 +1,178 @@
+/* base.css — tema "documento" de md2pdf (pandoc + weasyprint).
+   A4 vertical, 11 pt, marxes amplas, cabeceira coa sección e numeración. */
+
+@page {
+  size: A4;
+  margin: 2.5cm 2cm 3cm 2cm;
+
+  @top-center {
+    content: string(chapter);
+    font-size: 9pt;
+    color: #888;
+  }
+
+  @bottom-center {
+    content: counter(page);
+    font-size: 10pt;
+    color: #666;
+  }
+}
+
+@page :first {
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 11pt;
+}
+
+body {
+  font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  color: #1b1b2f;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+h1, h2, h3, h4 {
+  color: #2c3e50;
+  line-height: 1.2;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 20pt;
+  margin-top: 0;
+  string-set: chapter content();
+}
+
+h2 { font-size: 16pt; margin-top: 1.5em; }
+h3 { font-size: 13pt; margin-top: 1.2em; }
+h4 { font-size: 11.5pt; margin-top: 1.1em; }
+
+p { margin: 0 0 0.8em 0; }
+ul, ol { margin: 0 0 0.8em 0; padding-left: 1.4em; }
+li { margin: 0 0 0.25em 0; }
+
+strong { color: #14142b; }
+
+a {
+  color: #2c5aa0;
+  text-decoration: none;
+}
+
+code {
+  background-color: #f4f4f4;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  page-break-inside: auto;
+  break-inside: auto;
+  white-space: pre-wrap;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+blockquote {
+  margin: 0.8em 0;
+  padding: 0.4em 0.9em;
+  border-left: 3px solid #c9c9dd;
+  color: #555;
+  background: #fafafd;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 1.2em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5em 0 1em 0;
+  page-break-inside: auto;
+  break-inside: auto;
+  table-layout: fixed;
+  font-size: 8.5pt;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 4px 5px;
+  text-align: left;
+  font-size: 8.5pt;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+th code, td code {
+  font-size: 8pt;
+  padding: 0 2px;
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+thead { display: table-header-group; }
+tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* O bloque de título xerado por pandoc ocúltase por defecto.
+   Os temas que queiran portada (p. ex. libro) poden reactivalo. */
+#title-block-header {
+  display: none;
+}
+
+#TOC {
+  border: 1px solid #ccc;
+  padding: 1em;
+  margin-bottom: 2em;
+  background-color: #f9f9f9;
+  text-align: left;
+}
+
+#TOC ul {
+  list-style-type: none;
+  padding-left: 1em;
+}
+
+.pagebreak {
+  break-before: page;
+  page-break-before: always;
+  height: 0;
+}
+
+.aviso {
+  background: #fafafd;
+  border-left: 0.9mm solid #5b5bd6;
+  padding: 0.5em 0.8em;
+  margin: 0 0 1em 0;
+  text-align: left;
+}

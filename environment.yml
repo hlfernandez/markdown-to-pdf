@@ -1,0 +1,6 @@
+name: md2pdf
+channels:
+  - conda-forge
+dependencies:
+  - pandoc>=3.1
+  - weasyprint>=60

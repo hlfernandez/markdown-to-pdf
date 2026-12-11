@@ -1,0 +1,8 @@
+/* CSS extra de exemplo para `md2pdf -c`.
+   Cárgase despois do tema, así que pode sobrescribir regras concretas. */
+
+@page {
+  @top-center {
+    content: "Exemplo de ficha · md2pdf";
+  }
+}
