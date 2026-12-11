@@ -4,7 +4,7 @@
 
 A utility for converting Markdown to PDF with **pandoc + WeasyPrint** and a reusable CSS theme.
 
-It was created to replace the `md2pdf` and `md2pdfWithStyle` functions in `.bashrc` and to stop copying CSS between projects. The idea is to keep a small set of themes in the library (`base`, `ficha`, `cheatsheet`, and later `libro`) and use an `extra.css` only when a document needs a one-off tweak.
+![md2pdf pipeline: Markdown → Pandoc → HTML → WeasyPrint → PDF](md2pdf.png)
 
 ## Status
 
