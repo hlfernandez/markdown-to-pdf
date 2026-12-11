@@ -4,13 +4,13 @@
 #
 set -euo pipefail
 
-VERSION="0.1.2"
+VERSION="1.0.0"
 
 # Resolve the repo directory even when invoked through a symlink.
 SELF="$(readlink -f "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(cd -- "$(dirname -- "$SELF")" && pwd)"
 MD2PDF_HOME="${MD2PDF_HOME:-$(dirname -- "$SCRIPT_DIR")}"
-MD2PDF_ENV="${MD2PDF_ENV:-paperdown}"
+MD2PDF_ENV="${MD2PDF_ENV:-md2pdf}"
 
 STYLE="base"
 OUTPUT=""
@@ -61,7 +61,7 @@ Exemplos:
 
 Variables:
   MD2PDF_HOME   Directorio do repo (por defecto, o pai de bin/).
-  MD2PDF_ENV    Entorno conda de reserva (por defecto: paperdown).
+  MD2PDF_ENV    Entorno conda de reserva (por defecto: md2pdf).
 EOF
 }
 

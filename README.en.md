@@ -2,13 +2,16 @@
 
 [Galego](README.md) · **English**
 
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A utility for converting Markdown to PDF with **pandoc + WeasyPrint** and a reusable CSS theme.
 
 ![md2pdf pipeline: Markdown → Pandoc → HTML → WeasyPrint → PDF](md2pdf.png)
 
 ## Status
 
-**v0.1.2** — `base`, `ficha`, and `cheatsheet` themes. Generic tables use automatic widths; the ficha-specific tables (data, characteristics, rubric, and two-axis tables) keep fixed widths. `libro.css` is planned for a later iteration.
+**v1.0.0** — `base`, `ficha`, and `cheatsheet` themes. Generic tables use automatic widths; the ficha-specific tables (data, characteristics, rubric, and two-axis tables) keep fixed widths. `libro.css` is planned for a later iteration.
 
 ## Requirements
 
@@ -24,7 +27,7 @@ conda env create -f environment.yml
 conda activate md2pdf
 ```
 
-If you already have an environment with `pandoc` and `weasyprint`, you can use it directly. The script looks on `PATH` first and, if it cannot find the binaries, falls back to `conda run -n "$MD2PDF_ENV"` (default: `paperdown`).
+If you already have an environment with `pandoc` and `weasyprint`, you can use it directly. The script looks on `PATH` first and, if it cannot find the binaries, falls back to `conda run -n "$MD2PDF_ENV"` (default: `md2pdf`).
 
 ## Installation
 
@@ -174,7 +177,7 @@ Generates the following in `examples/out/`:
 | Variable | Default | Description |
 |---|---|---|
 | `MD2PDF_HOME` | parent directory of `bin/` | Location of the CSS library. |
-| `MD2PDF_ENV` | `paperdown` | Fallback conda environment if `pandoc`/`weasyprint` are not on `PATH`. |
+| `MD2PDF_ENV` | `md2pdf` | Fallback conda environment if `pandoc`/`weasyprint` are not on `PATH`. |
 
 ## Troubleshooting
 
